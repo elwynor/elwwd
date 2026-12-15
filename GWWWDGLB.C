@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDGLB.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDGLB.C   V0.62                                 Worlds of Darkness   *
  *   Global Data Area                                                        *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -52,7 +52,7 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwdtyp.h"
+#include "gwwwdtyp.h"
 
 MONSTINF monstinf;
 SPELLINF spellinf;

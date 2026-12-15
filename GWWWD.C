@@ -1,5 +1,5 @@
 ﻿/*****************************************************************************
- *   ELWWD.C   V0.62                                    Worlds of Darkness   *
+ *   GWWWD.C   V0.62                                    Worlds of Darkness   *
  *   Main Routines                                                           *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -9,8 +9,9 @@
  *                   GraphicWares & Wizard Software v0.61 03/21/1995         *
  *                   WG3.2+                        - R. Hadsall 02/25/2021   *
  *                   MBBS V10                      - R. Hadsall 12/23/2025   *
+ *                   Rename to "GWW" ISV tag       - R. Hadsall 12/15/2026   *
  *                                                                           *
- * Copyright (C) 2005-2025 Rick Hadsall.  All Rights Reserved.               *
+ * Copyright (C) 2005-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      *
  * it under the terms of the GNU Affero General Public License as published  *
@@ -53,11 +54,11 @@
 #include "brkthu.h"
 #include "filexfer.h"
 #include "majorbbs.h"
-#include "elwwdrfx.h"
+#include "gwwwdrfx.h"
 #include "fsdbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 VOID* cobase;
 
@@ -153,13 +154,13 @@ struct module wdmd = {         /*  Module interface block                    */
 };
 
 
-VOID EXPORT init__elwwd(VOID)
+VOID EXPORT init__gwwwd(VOID)
 {
     USHORT i;
 
     set_rip_output_fn(td_writeln);
     ver_rip = 0;
-    stzcpy(wdmd.descrp, gmdnam("ELWWD.MDF"), MNMSIZ);
+    stzcpy(wdmd.descrp, gmdnam("GWWWD.MDF"), MNMSIZ);
     modnum = register_module(&wdmd);
     i = sizeof(CBREC);
     cobase = alcblok((SHORT)nterms, i);
@@ -167,13 +168,13 @@ VOID EXPORT init__elwwd(VOID)
         cbroff(i);
         zcbr->entype = ' ';
     }
-    msgblk = opnmsg("ELWWD.MCV");
-    miscitem = dfaOpen("ELWWDOBJ.DAT", sizeof(OBJINF), NULL);      // Objects Database
-    dbspells = dfaOpen("ELWWDSPE.DAT", sizeof(SPELLINF), NULL);    // Spells Database
-    dbclass = dfaOpen("ELWWDCLA.DAT", sizeof(CLASSINF), NULL);    // Classes Database
-    dbrace = dfaOpen("ELWWDRAC.DAT", sizeof(RACEINF), NULL);     // Race Database
-    dbmonst = dfaOpen("ELWWDMON.DAT", sizeof(MONSTINF), NULL);    // Monster Database
-    dbplayer = dfaOpen("ELWWDPLY.DAT", sizeof(TEMP_PLAYER), NULL); // Player Database
+    msgblk = opnmsg("GWWWD.MCV");
+    miscitem = dfaOpen("GWWWDOBJ.DAT", sizeof(OBJINF), NULL);      // Objects Database
+    dbspells = dfaOpen("GWWWDSPE.DAT", sizeof(SPELLINF), NULL);    // Spells Database
+    dbclass = dfaOpen("GWWWDCLA.DAT", sizeof(CLASSINF), NULL);    // Classes Database
+    dbrace = dfaOpen("GWWWDRAC.DAT", sizeof(RACEINF), NULL);     // Race Database
+    dbmonst = dfaOpen("GWWWDMON.DAT", sizeof(MONSTINF), NULL);    // Monster Database
+    dbplayer = dfaOpen("GWWWDPLY.DAT", sizeof(TEMP_PLAYER), NULL); // Player Database
     zmap = (SMAP*)alcmem(sizeof(SMAP));
     zterrain = (SMAP*)alcmem(sizeof(SMAP));
     dclvda(sizeof(VDABLK));
@@ -235,9 +236,9 @@ VOID EXPORT init__elwwd(VOID)
         strcpy(vernum, "0.62");
         build_icons();
         gamestat = 3;
-        shocst(spr("ELW Worlds of Darkness v%s", vernum), "Copyright (C) 2025 Elwynor Technologies - www.elwynor.com");
+        shocst(spr("Worlds of Darkness v%s", vernum), "Copyright (C) 2026 Elwynor Technologies - www.elwynor.com");
     } else {
-        shocst("ELW Worlds of Darkness Inactive", "Worlds of Darkness Load Errors");
+        shocst("Worlds of Darkness Inactive", "Worlds of Darkness Load Errors");
         gamestat = 0;
     }
 }
@@ -1299,10 +1300,10 @@ SHORT wdmain(VOID)
                         } else {
                             prfmsg(NOSCRB);
                             outprf(usrnum);
-                            shocst("ELWWD WWWrt Error", "ELWWD DrMsg Write Failed");
+                            shocst("GWWWD WWWrt Error", "GWWWD DrMsg Write Failed");
                         }
                     } else
-                        shocst("ELWWD WWSeek Error", "ELWWD DrMsg Seek Failed");
+                        shocst("GWWWD WWSeek Error", "GWWWD DrMsg Seek Failed");
                 } else {
                     prfmsg(NOSCRB);
                     outprf(usrnum);
@@ -1710,7 +1711,7 @@ VOID wdcycle(VOID)
                         btuinj(usrnum, CYCLE);
                         break;
                     case 5: // Player Docs listing...........................
-                        zvda->readfile = fopen("ELWWDPLY.DOC", FOPRA);
+                        zvda->readfile = fopen("GWWWDPLY.DOC", FOPRA);
                         if (zvda->readfile != NULL) {
                             prfmsg(CLRSCR);
                             outprf(usrnum);
@@ -1718,8 +1719,8 @@ VOID wdcycle(VOID)
                             zvda->scan = 0;
                             btuinj(usrnum, CYCLE);
                         } else {
-                            prfmsg(FLERR, "ELWWDPLY.DOC");
-                            shocst("INET ERROR!!", "Can not find : ELWWDPLY.DOC");
+                            prfmsg(FLERR, "GWWWDPLY.DOC");
+                            shocst("INET ERROR!!", "Can not find : GWWWDPLY.DOC");
                             outprf(usrnum);
                             usrptr->substt = 2;
                             zvda->redraw = TRUE;

@@ -1,7 +1,7 @@
 
 LANGUAGE {English/ANSI},{English/RIP}
 
-LEVEL3 {Elwynor Technologies: Worlds of Darkness}
+LEVEL3 {GraphicWares: Worlds of Darkness}
 
 People with this key will be able to edit
 all the databases.  Make sure you give this
@@ -15,7 +15,7 @@ NOTE* The maps cannot be edited.
 
 WODEDIT {MASTER} S 20 Key required to edit in World of Darkness
 
-LEVEL4 {Elwynor Technologies: Worlds of Darkness}
+LEVEL4 {GraphicWares: Worlds of Darkness}
 
 If you want to charge people to resurect their
 character when they die they will be charged
@@ -43,7 +43,7 @@ set this option to NO.
 SLOC {Start users with Locator : YES} B
 
 
-LEVEL6 {Elwynor Technologies: Worlds of Darkness}
+LEVEL6 {GraphicWares: Worlds of Darkness}
 
 
 

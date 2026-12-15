@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDR3D.H   V0.62                                 Worlds of Darkness   *
+ *   GWWWDR3D.H   V0.62                                 Worlds of Darkness   *
  *   Icon Files That Can Be Displayed                                        *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *

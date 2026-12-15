@@ -1,5 +1,5 @@
 ###############################################################################
-#####               This makefile generates ELWWD.DLL                     #####
+#####               This makefile generates GWWWD.DLL                     #####
 ###############################################################################
 !include $(WGDEV)\src\gcrules.mak
 
@@ -23,25 +23,25 @@ DEFILE = $(WGLIBDIR)\mathdef.def
 !endif
 
 OBJFILES =          \
-     $(TEMPDIR)\elwwdglb.obj \
-     $(TEMPDIR)\elwwdrfx.obj \
-     $(TEMPDIR)\elwwdmap.obj \
-     $(TEMPDIR)\elwwd3d.obj  \
-     $(TEMPDIR)\elwwdans.obj \
-     $(TEMPDIR)\elwwdrou.obj \
-     $(TEMPDIR)\elwwdfsd.obj \
-     $(TEMPDIR)\elwwdinn.obj \
-     $(TEMPDIR)\elwwdrip.obj \
-     $(TEMPDIR)\elwwdgld.obj \
-     $(TEMPDIR)\elwwdenc.obj \
-     $(TEMPDIR)\elwwdshp.obj \
-     $(TEMPDIR)\elwwd.obj
+     $(TEMPDIR)\gwwwdglb.obj \
+     $(TEMPDIR)\gwwwdrfx.obj \
+     $(TEMPDIR)\gwwwdmap.obj \
+     $(TEMPDIR)\gwwwd3d.obj  \
+     $(TEMPDIR)\gwwwdans.obj \
+     $(TEMPDIR)\gwwwdrou.obj \
+     $(TEMPDIR)\gwwwdfsd.obj \
+     $(TEMPDIR)\gwwwdinn.obj \
+     $(TEMPDIR)\gwwwdrip.obj \
+     $(TEMPDIR)\gwwwdgld.obj \
+     $(TEMPDIR)\gwwwdenc.obj \
+     $(TEMPDIR)\gwwwdshp.obj \
+     $(TEMPDIR)\gwwwd.obj
 
 start:              \
      $(GCBUILD)     \
-     elwwd.dll    
+     gwwwd.dll    
 
-elwwd.dll:          \
+gwwwd.dll:          \
      $(OBJFILES)    \
      $(DLLLIB)      \
      $(DEFILE)      \

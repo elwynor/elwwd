@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDGLB.H   V0.62                                 Worlds of Darkness   *
+ *   GWWWDGLB.H   V0.62                                 Worlds of Darkness   *
  *   Globals                                                                 *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -56,7 +56,7 @@ extern USHORT ticker;          /* GSBL 1 second timer */
 #define INCFSD
 
 /* Procedure declarations */
-//elwwd.c
+//gwwwd.c
 VOID EXPORT init__wd(VOID);
 VOID solvekey(VOID);
 VOID animate(VOID);
@@ -68,7 +68,7 @@ VOID wdcycle(VOID);
 VOID wddrop(VOID);
 VOID wdterm(VOID);
 
-//elwwdenc.c
+//gwwwdenc.c
 SHORT chkusage(CHAR icls);
 VOID chkexp(VOID);
 VOID fireit(VOID);
@@ -114,7 +114,7 @@ SHORT getcbr(VOID);
 VOID mencinit(VOID);
 VOID pencinit(SHORT othp);
 
-//elwwdgld.c
+//gwwwdgld.c
 SHORT askpower(CHAR styp, SHORT rstate);
 SHORT lspells(CHAR stty, CHAR kky, SHORT rstt);
 SHORT chklern(CHAR stty);
@@ -128,12 +128,12 @@ VOID initclers(VOID);
 VOID clerguildinit(VOID);
 VOID clerproc(VOID);
 
-//elwwdinn.c
+//gwwwdinn.c
 VOID inninit(VOID);
 VOID delinm(VOID);
 VOID innproc(VOID);
 
-//elwwdrip.c
+//gwwwdrip.c
 VOID build_icons(VOID);
 VOID send_icons(VOID);
 VOID misc_rip_detect(VOID);
@@ -146,7 +146,7 @@ VOID drawripbox(SHORT x1,SHORT y1,SHORT x2,SHORT y2,SHORT border,SHORT color,SHO
 VOID wsound(SHORT noise);
 VOID rip_clrscr(VOID);
 
-//elwwdrou.c
+//gwwwdrou.c
 VOID drawmsg(VOID);
 SHORT wdyak(VOID);
 VOID vstat(VOID);
@@ -241,7 +241,7 @@ INT random(INT hi);
 VOID randomize(VOID);
 #endif
 
-//elwwdshp.c
+//gwwwdshp.c
 VOID tavproc(VOID);
 VOID tavinit(VOID);
 VOID arenainit(VOID);
@@ -255,7 +255,7 @@ VOID wepshopinit(VOID);
 VOID wepkick(VOID);
 VOID initweps(VOID);
 
-//elwwd3d.c
+//gwwwd3d.c
 VOID bonkme(VOID);
 VOID spinme(VOID);
 VOID moveme(CHAR kkey);
@@ -268,7 +268,7 @@ VOID checkstuff(USHORT l,USHORT r, USHORT c);
 VOID bldoview(VOID);
 VOID setwall(VOID);
 
-//elwwdans.c
+//gwwwdans.c
 VOID ansi_color(SHORT blink, SHORT intensity, SHORT forcol, SHORT bakcol);
 VOID drawcolor(CHAR *twall);
 VOID drawdiag(VOID);
@@ -280,7 +280,7 @@ VOID plotxp(VOID);
 VOID draw3d(VOID);
 VOID rip3d(VOID);
 
-//elwwdfsd.c
+//gwwwdfsd.c
 VOID prepfsd(SHORT msgno, SHORT amode, SHORT newitem);
 VOID fsd_finish(SHORT save);
 VOID spfsd(SHORT msgno, SHORT amode, SHORT newitem);
@@ -292,7 +292,7 @@ VOID clfsd_finish(SHORT save);
 VOID mofsd(SHORT msgno, SHORT amode, SHORT newitem);
 VOID mofsd_finish(SHORT save);
 
-//elwwdmap.c
+//gwwwdmap.c
 VOID initwwall(VOID);
 VOID initdrop(VOID);
 USHORT locstorez(CHAR stype);

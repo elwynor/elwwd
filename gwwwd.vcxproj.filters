@@ -15,71 +15,71 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ELWWD_EXP.DEF">
+    <None Include="GWWWD_EXP.DEF">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="ELWWD_LIB.DEF">
+    <None Include="GWWWD_LIB.DEF">
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ELWWD.H">
+    <ClInclude Include="GWWWD.H">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ELWWDFSD.H">
+    <ClInclude Include="GWWWDFSD.H">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ELWWDGLB.H">
+    <ClInclude Include="GWWWDGLB.H">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ELWWDR3D.H">
+    <ClInclude Include="GWWWDR3D.H">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ELWWDRFX.H">
+    <ClInclude Include="GWWWDRFX.H">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ELWWDTYP.H">
+    <ClInclude Include="GWWWDTYP.H">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELWWD.C">
+    <ClCompile Include="GWWWD.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWD3D.C">
+    <ClCompile Include="GWWWD3D.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDANS.C">
+    <ClCompile Include="GWWWDANS.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDENC.C">
+    <ClCompile Include="GWWWDENC.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDFSD.C">
+    <ClCompile Include="GWWWDFSD.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDGLB.C">
+    <ClCompile Include="GWWWDGLB.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDGLD.C">
+    <ClCompile Include="GWWWDGLD.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDINN.C">
+    <ClCompile Include="GWWWDINN.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDMAP.C">
+    <ClCompile Include="GWWWDMAP.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDRFX.C">
+    <ClCompile Include="GWWWDRFX.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDRIP.C">
+    <ClCompile Include="GWWWDRIP.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDROU.C">
+    <ClCompile Include="GWWWDROU.C">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ELWWDSHP.C">
+    <ClCompile Include="GWWWDSHP.C">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

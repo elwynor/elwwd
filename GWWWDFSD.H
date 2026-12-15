@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDFSD.H  V0.62                                  Worlds of Darkness   *
+ *   GWWWDFSD.H  V0.62                                  Worlds of Darkness   *
  *   FSD Defines                                                             *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *

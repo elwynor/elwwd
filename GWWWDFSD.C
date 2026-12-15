@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDFSD.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDFSD.C   V0.62                                 Worlds of Darkness   *
  *   FSD Editor                                                              *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -55,10 +55,10 @@
 #include "brkthu.h"
 #include "majorbbs.h"
 #include "fsdbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
-#include "elwwdfsd.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
+#include "gwwwdfsd.h"
 
 static CHAR classfld[] =   // Answer field format for spells
 "CLNAME(MIN=3)"

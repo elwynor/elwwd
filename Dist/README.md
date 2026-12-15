@@ -5,7 +5,8 @@
  |__/|__/\___/_/ /_/\_,_/___/  \___/_/  /____/\_,_/_/ /_/\_\/_//_/\__/___/___/
                                                                          
                            version 0.62 (unfinished)
-                   Copyright (c) 2005-25 Elwynor Technologies
+                 By: GraphicWares & Wizard Software (GWW)
+                   Copyright (c) 2005-26 Elwynor Technologies
 
 </pre>
 
@@ -359,6 +360,20 @@
  In 2025, prior to new features being added, the module was ported to The
  Major BBS v10 by Elwynor Technologies.
  
+## UPGRADING FROM ELWWD
+
+ This module was previously named ELWWD. With the server shut down:
+
+ 1. Keep a copy of your ELWWD*.DAT files, the whole ELWWD folder (maps and the
+    files the game wrote there), and ELWWD.MSG if you have customised it.
+ 2. Unzip the new files into your server directory.
+ 3. Copy each of your ELWWDOBJ, ELWWDSPE, ELWWDCLA, ELWWDRAC, ELWWDMON and
+    ELWWDPLY .DAT files over the GWWWD file of the same ending, and the
+    contents of your ELWWD folder into the GWWWD folder, to keep your game
+    and players.
+ 4. Copy your settings and text changes into the new GWWWD.MSG.
+ 5. Remove the old ELWWD files (DLL, MDF, MSG, MCV, H, USR, DOC, DAT and VIR).
+
 ## LICENSE
 
  This project is licensed under the AGPL v3. Additional terms apply to 
@@ -382,14 +397,14 @@
 
  This is a Worldgroup 3.2 / Major BBS v10 module. It's compiled using Borland
  C/C++ 5.0 for Worldgroup 3.2. If you have a working Worldgroup 3.2 development
- kit, a simple "make -f ELWWD" should do it! For Major BBS v10, import this
- project folder in the isv/ subtree of Visual Studio 2022, right click the
+ kit, a simple "make -f GWWWD" should do it! For Major BBS v10, import this
+ project folder in the isv/ subtree of Visual Studio 2026, right click the
  project name and choose build! When ready to build for "release", ensure you
  are building for release.
 
 ## PACKING UP
 
  The DIST folder includes all of the items that should be packaged up in a 
- ELWWD.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
+ GWWWD-V10-BETA.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
  folder, it "installs" the module.
 

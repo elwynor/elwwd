@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDRIP.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDRIP.C   V0.62                                 Worlds of Darkness   *
  *   RIP Routines                                                            *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -55,10 +55,10 @@
 #include "brkthu.h"
 #include "filexfer.h"
 #include "majorbbs.h"
-#include "elwwdrfx.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwdrfx.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 static RIP_ICONS rip1[MAXICNS], rip2[MAXICNS];  // Build lists for icons...
 
@@ -80,7 +80,7 @@ VOID build_icons(VOID)
     SHORT done;
 
     arip1 = 0; arip2 = 0;
-    strcpy(impmask, "ELWWD\\RIP154\\");
+    strcpy(impmask, "GWWWD\\RIP154\\");
     strcat(impmask, "*.*");
     done = fnd1st(&impfb, impmask, 0); // was fnd1st
     while (done) {
@@ -96,7 +96,7 @@ VOID build_icons(VOID)
     }
     strcpy(rip1[arip1].name, testicn);
     strcpy(rip1[arip1].date, thedate);
-    strcpy(impmask, "ELWWD\\RIP20\\");
+    strcpy(impmask, "GWWWD\\RIP20\\");
     strcat(impmask, "*.*");
     done = fnd1st(&impfb, impmask, 0); // was fnd1st
     while (done) {
@@ -222,8 +222,8 @@ VOID misc_rip_detect(VOID)
                 testnum[3] = impline[12];
                 ci = (SHORT)atoi(testnum);
                 zvda->ripver = ci;
-                if (ci > 1550) strcpy(zvda->rip_path, "ELWWD\\RIP20");
-                else strcpy(zvda->rip_path, "ELWWD\\RIP154");
+                if (ci > 1550) strcpy(zvda->rip_path, "GWWWD\\RIP20");
+                else strcpy(zvda->rip_path, "GWWWD\\RIP154");
                 //              shocst(spr("RIP: %d",ci)," ");
                 if (ci > 1550 && ver_rip != 2) {
                     prfmsg(NOR20);

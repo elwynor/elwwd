@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDRFX.H   V0.62                                 Worlds of Darkness   *
+ *   GWWWDRFX.H   V0.62                                 Worlds of Darkness   *
  *   RIP Support Defines                                                     *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *

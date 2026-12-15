@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDGLD.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDGLD.C   V0.62                                 Worlds of Darkness   *
  *   Guild Routines                                                          *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,10 +54,10 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
-#include "elwwdrfx.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
+#include "gwwwdrfx.h"
 
 SHORT lspells(CHAR stty, CHAR kky, SHORT rstt)
 {

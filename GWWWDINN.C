@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDINN.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDINN.C   V0.62                                 Worlds of Darkness   *
  *   Inn Routines                                                            *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -52,9 +52,9 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 VOID inninit(VOID)
 {

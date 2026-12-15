@@ -22,9 +22,9 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{898C7885-240A-4D51-A1EB-0CB262DECFD1}</ProjectGuid>
-    <RootNamespace>elwwd</RootNamespace>
+    <RootNamespace>gwwwd</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>elwwd</ProjectName>
+    <ProjectName>gwwwd</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -96,10 +96,10 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>DebugFull</GenerateDebugInformation>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)lib\importlibs;$(SolutionDir)lib\wg32</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib; galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELWWD_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>GWWWD_EXP.DEF</ModuleDefinitionFile>
       <OptimizeReferences>false</OptimizeReferences>
       <EnableCOMDATFolding>false</EnableCOMDATFolding>
     </Link>
@@ -123,7 +123,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(SolutionDir)lib\importlibs;$(SolutionDir)lib\wg32</AdditionalLibraryDirectories>
       <AdditionalDependencies>wgserver_lib.lib; galgsbl_lib.lib</AdditionalDependencies>
-      <ModuleDefinitionFile>ELWWD_EXP.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>GWWWD_EXP.DEF</ModuleDefinitionFile>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -136,7 +136,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ModuleDefinitionFile>ELWWD_LIB.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>GWWWD_LIB.DEF</ModuleDefinitionFile>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -153,35 +153,35 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ModuleDefinitionFile>ELWWD_LIB.DEF</ModuleDefinitionFile>
+      <ModuleDefinitionFile>GWWWD_LIB.DEF</ModuleDefinitionFile>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <None Include="ELWWD_EXP.DEF" />
-    <None Include="ELWWD_LIB.DEF" />
+    <None Include="GWWWD_EXP.DEF" />
+    <None Include="GWWWD_LIB.DEF" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ELWWD.H" />
-    <ClInclude Include="ELWWDFSD.H" />
-    <ClInclude Include="ELWWDGLB.H" />
-    <ClInclude Include="ELWWDR3D.H" />
-    <ClInclude Include="ELWWDRFX.H" />
-    <ClInclude Include="ELWWDTYP.H" />
+    <ClInclude Include="GWWWD.H" />
+    <ClInclude Include="GWWWDFSD.H" />
+    <ClInclude Include="GWWWDGLB.H" />
+    <ClInclude Include="GWWWDR3D.H" />
+    <ClInclude Include="GWWWDRFX.H" />
+    <ClInclude Include="GWWWDTYP.H" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELWWD.C" />
-    <ClCompile Include="ELWWD3D.C" />
-    <ClCompile Include="ELWWDANS.C" />
-    <ClCompile Include="ELWWDENC.C" />
-    <ClCompile Include="ELWWDFSD.C" />
-    <ClCompile Include="ELWWDGLB.C" />
-    <ClCompile Include="ELWWDGLD.C" />
-    <ClCompile Include="ELWWDINN.C" />
-    <ClCompile Include="ELWWDMAP.C" />
-    <ClCompile Include="ELWWDRFX.C" />
-    <ClCompile Include="ELWWDRIP.C" />
-    <ClCompile Include="ELWWDROU.C" />
-    <ClCompile Include="ELWWDSHP.C" />
+    <ClCompile Include="GWWWD.C" />
+    <ClCompile Include="GWWWD3D.C" />
+    <ClCompile Include="GWWWDANS.C" />
+    <ClCompile Include="GWWWDENC.C" />
+    <ClCompile Include="GWWWDFSD.C" />
+    <ClCompile Include="GWWWDGLB.C" />
+    <ClCompile Include="GWWWDGLD.C" />
+    <ClCompile Include="GWWWDINN.C" />
+    <ClCompile Include="GWWWDMAP.C" />
+    <ClCompile Include="GWWWDRFX.C" />
+    <ClCompile Include="GWWWDRIP.C" />
+    <ClCompile Include="GWWWDROU.C" />
+    <ClCompile Include="GWWWDSHP.C" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

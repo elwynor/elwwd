@@ -1,18 +1,19 @@
-; ELWWD.MDF
+; GWWWD.MDF
 
 Module Name: Worlds of Darkness
 
 Developer: Elwynor Technologies
+Original Developer: GraphicWares
 
 Requires:
 Replaces:
 
 Install:
 
-Online user manual: ELWWD.USR
+Online user manual: GWWWD.USR
 
-DLLs: ELWWD
-MSGs: ELWWD
+DLLs: GWWWD
+MSGs: GWWWD
 
 Btrieve page size: 2048
 Btrieve files:     6

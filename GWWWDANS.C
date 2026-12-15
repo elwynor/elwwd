@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDANS.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDANS.C   V0.62                                 Worlds of Darkness   *
  *   3D ANSI Engine                                                          *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,9 +54,9 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 VOID ansi_color(SHORT blink, SHORT intensity, SHORT forcol, SHORT bakcol)
 {

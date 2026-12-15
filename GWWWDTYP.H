@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDTYP.H   V0.62                                 Worlds of Darkness   *
+ *   GWWWDTYP.H   V0.62                                 Worlds of Darkness   *
  *   TypeDef Structures                                                      *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -199,7 +199,7 @@ typedef struct {           // player data structure for in game and saving
   Monster Stuff
 */
 
-typedef struct {        // monster data - ELWWDMON.DAT
+typedef struct {        // monster data - GWWWDMON.DAT
     CHAR name[30],        // 000-029                         *KEY*
          level,           // 030
          ac,              // 031
@@ -243,7 +243,7 @@ CHAR monlvl;
 /*
   Spell Stuff
 */
-typedef struct {         // Spell data - ELWWDSPE.DAT
+typedef struct {         // Spell data - GWWWDSPE.DAT
     CHAR spellname[20],   // 00-19 The name of the spell             *KEY*
         level,            // 20-20 The level spell can be earned
         element,          // 21-21 Element of spell (Earth, Air, Water, Fire)
@@ -262,7 +262,7 @@ typedef struct {         // Spell data - ELWWDSPE.DAT
 /*
  Player Races
 */
-typedef struct {         // The race structure - ELWWDRAC.DAT
+typedef struct {         // The race structure - GWWWDRAC.DAT
     CHAR name[20],       // 00-19 Name of Race  *KEY*
         cast,            // 20-20 Casting %
         mr,              // 21-21 Magic Resistance
@@ -283,7 +283,7 @@ LONG racepos;
 /*
   Objects that player can carry/wear
 */
-typedef struct {          // Object information - ELWWDOBJ.DAT
+typedef struct {          // Object information - GWWWDOBJ.DAT
     CHAR  objname[20];    // 00-19 name of object                  *KEY*
     CHAR  oweight,        // 20-20 weight of object
           ospot,          // 21-21 wear it: Head,Foot,Body,Hand,etc
@@ -305,7 +305,7 @@ typedef struct {          // Object information - ELWWDOBJ.DAT
     CHAR  spare[60 - 48]; // 47-59 48-60   Max of 60 bytes per item.
 } OBJINF;                 // Size 60 WG32, 60 V10 now with spare adjustment
 
-typedef struct {           // Class information - ELWWDCLA.DAT
+typedef struct {           // Class information - GWWWDCLA.DAT
     CHAR name[20],         // 000-019 The name of this class  **KEY**
          hp,               // 020-020 Hit points gained per level (Max)
          mp,               // 021-021 Magic points gained per level
@@ -395,7 +395,7 @@ typedef struct {
 
 /* file save btrieve structure */
 
-typedef struct {                 // player data file - ELWWDPLY.DAT
+typedef struct {                 // player data file - GWWWDPLY.DAT
     CHAR    name[30];            // 0000-0029   **KEY**
     CHAR    score[10];           // 0030-0039   **KEY2**
     PLYRINF plyr;                // 0040-0539 -  500 bytes - same size but different offsets

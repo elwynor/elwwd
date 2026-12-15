@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWD3D.C   V0.62                                  Worlds of Darkness   *
+ *   GWWWD3D.C   V0.62                                  Worlds of Darkness   *
  *   General Drawing/Moving Prep Routines                                    *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,10 +54,10 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwdrfx.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwdrfx.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 VOID bonkme(VOID)
 {

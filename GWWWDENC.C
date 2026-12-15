@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDENC.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDENC.C   V0.62                                 Worlds of Darkness   *
  *   Encounter Routines                                                      *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,9 +54,9 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 
 SHORT chkusage(CHAR icls)
@@ -1119,7 +1119,7 @@ VOID nxtplyr(VOID)
     SHORT i, rset = FALSE, lp;
 
     if (zcbr->pcnt == 0) {
-        prf("\nELWWD: Critical Error in CBR\nNxtPlyr Spinning");
+        prf("\nGWWWD: Critical Error in CBR\nNxtPlyr Spinning");
         outprf(usrnum);
         terror2();
         return;
@@ -2489,7 +2489,7 @@ SHORT getcbr(VOID)
             break;
     }
     if (i == nterms) {
-        shocst("ELWWD S Error", "ELWWD Severe Error:CBR Full");
+        shocst("GWWWD S Error", "GWWWD Severe Error:CBR Full");
         cbcleanup();
         for (i = 0; i < nterms; i++) {
             cbroff(i);
@@ -2497,7 +2497,7 @@ SHORT getcbr(VOID)
                 break;
         }
         if (i == nterms) {
-            shocst("ELWWD F Error", "ELWWD Fatal Error:CBR Full");
+            shocst("GWWWD F Error", "GWWWD Fatal Error:CBR Full");
             terror();
         }
     }

@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDRFX.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDRFX.C   V0.62                                 Worlds of Darkness   *
  *   RIP Support Routines                                                    *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -50,7 +50,7 @@
  *****************************************************************************/
 
 #include "gcomm.h"
-#include "elwwdrfx.h"
+#include "gwwwdrfx.h"
 
 VOID(*rip_output_fn)(CHAR*) = NULL;
 

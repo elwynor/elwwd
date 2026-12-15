@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDSHP.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDSHP.C   V0.62                                 Worlds of Darkness   *
  *   Shop Routines                                                           *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,10 +54,10 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
-#include "elwwdrfx.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
+#include "gwwwdrfx.h"
 
 VOID tavinit(VOID)
 {

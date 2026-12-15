@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDROU.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDROU.C   V0.62                                 Worlds of Darkness   *
  *   Misc Routines                                                           *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -54,10 +54,10 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
-#include "elwwdrfx.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
+#include "gwwwdrfx.h"
 
 VOID drawmsg(VOID)
 {
@@ -79,9 +79,9 @@ VOID drawmsg(VOID)
                     outprf(usrnum);
                 }
             } else
-                shocst("ELWWD WWRead Error", "ELWWD DrMsg Read Failed");
+                shocst("GWWWD WWRead Error", "GWWWD DrMsg Read Failed");
         } else
-            shocst("ELWWD WWSeek Error", "ELWWD DrMsg Seek Failed");
+            shocst("GWWWD WWSeek Error", "GWWWD DrMsg Seek Failed");
     }
 }
 
@@ -202,13 +202,13 @@ VOID drawdrop(VOID)
         zvda->mnustr[i] = 0;
     for (i = 0; i < zvda->litcnt; i++) {
         if (fseek(dropf, dropidx[dpbase[zvda->dplist[i]].idxpos], SEEK_SET)) {
-            shocst("ELWWD:ADICF I/O U Error", "ADICF SeekLR Failed");
+            shocst("GWWWD:ADICF I/O U Error", "ADICF SeekLR Failed");
             ioe = TRUE;
             break;
         } else {
             j = fread(&dtemp, sizeof(DPREC), 1, dropf);
             if (j != 1) {
-                shocst("ELWWD: I/OE R ADICF", "ADICF LRead Failed");
+                shocst("GWWWD: I/OE R ADICF", "ADICF LRead Failed");
                 ioe = TRUE;
                 break;
             } else {
@@ -326,13 +326,13 @@ VOID droplist(VOID)
                 if (dpbase[i].dx == pcol && dpbase[i].dy == prow &&
                     dpbase[i].dlvl == plevel) {
                     if (fseek(dropf, dropidx[dpbase[i].idxpos], SEEK_SET)) {
-                        shocst("ELWWD:ADICF I/O U Error", "ADICF SeekGR Failed");
+                        shocst("GWWWD:ADICF I/O U Error", "ADICF SeekGR Failed");
                         //ioe=TRUE;
                         break;
                     } else {
                         j = (USHORT)fread(&dtemp, sizeof(DPREC), 1, dropf);
                         if (j != 1) {
-                            shocst("ELWWD: I/OE R ADICF", "ADICF GRead Failed");
+                            shocst("GWWWD: I/OE R ADICF", "ADICF GRead Failed");
                             //ioe=TRUE;
                             break;
                         } else {
@@ -531,7 +531,7 @@ VOID dropupd(CHAR mode, SHORT itm)
     if (dropf != NULL)
         switch (mode) {
             case 'a': if (totdrop == MAXDROP) {
-                shocst("ELWWD:ADICF Compress", "");
+                shocst("GWWWD:ADICF Compress", "");
                 for (i = 0; i < 5; i++) {
                     dpbase[i].dlvl = 0;
                     fredrop[dpbase[i].idxpos] = TRUE;
@@ -551,18 +551,18 @@ VOID dropupd(CHAR mode, SHORT itm)
                         if (fredrop[i])
                             break;
                     if (i == MAXDROP) {
-                        shocst("ELWWD:ADICF Err 162", "");
+                        shocst("GWWWD:ADICF Err 162", "");
                         break;
                     }
                     skp = dropidx[i];
                     dpbase[totdrop].idxpos = i;
                     fredrop[i] = FALSE;
                     if (fseek(dropf, skp, SEEK_SET))
-                        shocst("ELWWD:ADICF I/O U Error", "ADICF SeekW Failed");
+                        shocst("GWWWD:ADICF I/O U Error", "ADICF SeekW Failed");
                     else {
                         j = fwrite(&dtemp, sizeof(DPREC), 1, dropf);
                         if (j != 1) {
-                            shocst("ELWWD: I/OE W ADICF", "ADICF U/W Failed");
+                            shocst("GWWWD: I/OE W ADICF", "ADICF U/W Failed");
                         } else {
                             //            arxy(1,16);
                             //            prf("FSlot=%u",i);
@@ -583,12 +583,12 @@ VOID dropupd(CHAR mode, SHORT itm)
                         totdrop++;
                     }
                 if (fseek(dropf, skp, SEEK_SET))
-                    shocst("ELWWD:ADICF I/O U Error", "ADICF SeekD Failed");
+                    shocst("GWWWD:ADICF I/O U Error", "ADICF SeekD Failed");
                 else {
                     dtemp.dlvl = 0;
                     j = fwrite(&dtemp, sizeof(DPREC), 1, dropf);
                     if (j != 1) {
-                        shocst("ELWWD: I/OE W ADICF", "ADICF U/W Failed");
+                        shocst("GWWWD: I/OE W ADICF", "ADICF U/W Failed");
                     }
                 }
         } else

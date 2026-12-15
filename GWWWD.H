@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWWD.MSG"  */
+/*  Message-number definitions derived from "GWWWD.MSG"  */
 
 #define WODEDIT     1
 #define RESCOST     3

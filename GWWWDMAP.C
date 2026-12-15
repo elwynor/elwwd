@@ -1,5 +1,5 @@
 /*****************************************************************************
- *   ELWWDMAP.C   V0.62                                 Worlds of Darkness   *
+ *   GWWWDMAP.C   V0.62                                 Worlds of Darkness   *
  *   Map/Terrain/Lever Loader Routines                                       *
  *                                                                           *
  *   Description:    Worlds of Darkness is a 3D role-playing game.           *
@@ -52,9 +52,9 @@
 #include "gcomm.h"
 #include "brkthu.h"
 #include "majorbbs.h"
-#include "elwwd.h"
-#include "elwwdtyp.h"
-#include "elwwdglb.h"
+#include "gwwwd.h"
+#include "gwwwdtyp.h"
+#include "gwwwdglb.h"
 
 VOID initwwall(VOID)
 {
@@ -64,8 +64,8 @@ VOID initwwall(VOID)
     ULONG maxrec = ACTLEVELS * MAPHEIGHT * MAPWIDTH,
         actrec = 0;
 
-    shocst("ELWWD:WWALL Scan", "ELWWD WWALL Scan Begins");
-    if ((wwall = fopen("ELWWD\\WWALL.DAT", "rb")) != NULL) {
+    shocst("GWWWD:WWALL Scan", "GWWWD WWALL Scan Begins");
+    if ((wwall = fopen("GWWWD\\WWALL.DAT", "rb")) != NULL) {
         while (actrec < maxrec) {
             if (feof(wwall) || ferror(wwall))
                 break;
@@ -81,8 +81,8 @@ VOID initwwall(VOID)
         ok = FALSE;
     }
     if (!ok) {
-        shocst("ELWWD:WWALL INIT", "ELWWD WWALL Initializing");
-        if ((wwall = fopen("ELWWD\\WWALL.DAT", "wb")) != NULL) {
+        shocst("GWWWD:WWALL INIT", "GWWWD WWALL Initializing");
+        if ((wwall = fopen("GWWWD\\WWALL.DAT", "wb")) != NULL) {
             actrec = 0;
             wwmsg[0] = 0;
             while (actrec < maxrec && !ferror(wwall)) {
@@ -93,18 +93,18 @@ VOID initwwall(VOID)
                 ok = TRUE;
             fclose(wwall);
             if (ok)
-                wwall = fopen("ELWWD\\WWALL.DAT", "r+b");
+                wwall = fopen("GWWWD\\WWALL.DAT", "r+b");
             else
                 wwall = NULL;
         }
     } else {
-        wwall = fopen("ELWWD\\WWALL.DAT", "r+b");
+        wwall = fopen("GWWWD\\WWALL.DAT", "r+b");
     }
     if (!ok) {
         wwall = NULL;
-        shocst("ELWWD:WWALL No-Op", "ELWWD WWALL Not Operational");
+        shocst("GWWWD:WWALL No-Op", "GWWWD WWALL Not Operational");
     }
-    shocst("ELWWD:WWALL Ends", "ELWWD WWALL Init Ended");
+    shocst("GWWWD:WWALL Ends", "GWWWD WWALL Init Ended");
 }
 
 VOID initdrop(VOID)
@@ -121,7 +121,7 @@ VOID initdrop(VOID)
         fredrop[i] = TRUE;
     }
 
-    if ((dropf = fopen("ELWWD\\ADICF.DAT", "rb")) != NULL) {
+    if ((dropf = fopen("GWWWD\\ADICF.DAT", "rb")) != NULL) {
         for (i = 0; i < MAXDROP; i++)
             if (feof(dropf))
                 break;
@@ -129,7 +129,7 @@ VOID initdrop(VOID)
                 dropidx[i] = ftell(dropf);
                 j = fread(&dtemp, sizeof(DPREC), 1, dropf);
                 if (j != 1) {
-                    shocst("ELWWD: I/OE R ADICF", "");
+                    shocst("GWWWD: I/OE R ADICF", "");
                     break;
                 }
                 dpbase[i].dx = dtemp.dx;
@@ -141,7 +141,7 @@ VOID initdrop(VOID)
             }
         if (i < MAXDROP) {
             nn = TRUE;
-            shocst("ELWWD:ReInit ADICF", "ADICF Is Damaged");
+            shocst("GWWWD:ReInit ADICF", "ADICF Is Damaged");
         } else {
             for (i = 0; i < MAXDROP; i++)
                 if (dpbase[i].dlvl > ACTLEVELS)
@@ -162,8 +162,8 @@ VOID initdrop(VOID)
         nn = TRUE;
     if (nn) {
         totdrop = 0;
-        shocst("ELWWD: Build ADICF", "Creating ADICF File");
-        dropf = fopen("ELWWD\\ADICF.DAT", "wb");
+        shocst("GWWWD: Build ADICF", "Creating ADICF File");
+        dropf = fopen("GWWWD\\ADICF.DAT", "wb");
         if (dropf != NULL) {
             dtemp.dlvl = 0;
             nn = FALSE;
@@ -172,7 +172,7 @@ VOID initdrop(VOID)
                 fredrop[i] = TRUE;
                 j = fwrite(&dtemp, sizeof(DPREC), 1, dropf);
                 if (j != 1) {
-                    shocst("ELWWD: I/OE W ADICF", "");
+                    shocst("GWWWD: I/OE W ADICF", "");
                     nn = TRUE;
                     break;
                 }
@@ -181,13 +181,13 @@ VOID initdrop(VOID)
             if (nn)
                 dropf = NULL;
             else
-                dropf = fopen("ELWWD\\ADICF.DAT", "r+b");
+                dropf = fopen("GWWWD\\ADICF.DAT", "r+b");
         } else {
-            shocst("ELWWD: Build ADICF Failed", "Error Creating ADICF File");
+            shocst("GWWWD: Build ADICF Failed", "Error Creating ADICF File");
         }
         fclose(dropf);
     } else {
-        dropf = fopen("ELWWD\\ADICF.DAT", "r+b");
+        dropf = fopen("GWWWD\\ADICF.DAT", "r+b");
     }
 }
 
@@ -260,11 +260,11 @@ VOID sqzmaps(VOID)
 
     prf("map squeezing starts...\n");
     outprf(usrnum);
-    done = fnd1st(&utlfblk, "ELWWD\\MAP\\*.MAP", 0); // was fnd1st
+    done = fnd1st(&utlfblk, "GWWWD\\MAP\\*.MAP", 0); // was fnd1st
     bufr = (CHAR*)alcmem(8000);
     while (done) {
-        strcpy(ifn, "ELWWD\\MAP\\");
-        strcpy(ofn, "ELWWD\\");
+        strcpy(ifn, "GWWWD\\MAP\\");
+        strcpy(ofn, "GWWWD\\");
         strcat(ifn, utlfblk.ff_name);
         strcat(ofn, utlfblk.ff_name);
         prf("squeezing %s to %s \n", ifn, ofn);
@@ -337,8 +337,8 @@ SHORT decompress(SHORT level, CHAR wmap)
     USHORT msize, rsize, lvptr, ccntr;
     SHORT oldcrc, crc, rc = 1;//=0,rc=1;
 
-    if (wmap == 't') strcpy(fn, "ELWWD\\T");
-    else strcpy(fn, "ELWWD\\M");
+    if (wmap == 't') strcpy(fn, "GWWWD\\T");
+    else strcpy(fn, "GWWWD\\M");
     itoa(level, lstr, 10);
     strcat(fn, lstr);
     strcat(fn, ".MAP");
@@ -348,13 +348,13 @@ SHORT decompress(SHORT level, CHAR wmap)
         fread(&msize, sizeof(USHORT), 1, sysin);
         fread(&oldcrc, sizeof(SHORT), 1, sysin);
         if (!msize || msize > 10000) {
-            shocst("ELWWD map size error", "");
+            shocst("GWWWD map size error", "");
         } else {
             bufr = (CHAR*)alcmem(10000);
             rsize = (USHORT)fread(bufr, 1, msize, sysin);
             crc = mapcrc(bufr, msize);
             if (crc != oldcrc)
-                shocst("ELWWD Bad map crc", "");
+                shocst("GWWWD Bad map crc", "");
             if (rsize == msize) {
                 mrow = 1;
                 mcol = 1;
@@ -386,7 +386,7 @@ SHORT decompress(SHORT level, CHAR wmap)
                         if (mrow == MAPHEIGHT) {
                             if (!stopme) {
                                 if (msize - ccntr != 2)
-                                    shocst("ELWWD map overrun", "mapvr cc=%u,ms=%u", ccntr, msize);
+                                    shocst("GWWWD map overrun", "mapvr cc=%u,ms=%u", ccntr, msize);
                                 else rc = 0;
                             }
                             break;
@@ -394,13 +394,13 @@ SHORT decompress(SHORT level, CHAR wmap)
                     } else mcol++;
                 }
             } else {
-                shocst("ELWWD map size err", "rrsize %u\n", rsize);
+                shocst("GWWWD map size err", "rrsize %u\n", rsize);
             }
             free(bufr);
         }
         fclose(sysin);
     } else {
-        shocst("ELWWD map opn error", "Fopen failed for %s\n", fn);
+        shocst("GWWWD map opn error", "Fopen failed for %s\n", fn);
     }
 
     return(rc);
@@ -410,10 +410,10 @@ VOID savelevers(VOID)
 {
     size_t wsize;
 
-    if ((sysout = fopen("ELWWD\\LLV.DAT", FOPWB)) != NULL) {
+    if ((sysout = fopen("GWWWD\\LLV.DAT", FOPWB)) != NULL) {
         wsize = fwrite(grates, sizeof(grates), 1, sysout);
         if (wsize != 1)
-            shocst("ELWWD levrf werr", "levrf wsiz=%zu\n", wsize);
+            shocst("GWWWD levrf werr", "levrf wsiz=%zu\n", wsize);
         fclose(sysout);
     }
 }
@@ -424,10 +424,10 @@ VOID loadlevers(SHORT lcnt)
     size_t rtsize;
     CHAR q, p;
 
-    if ((sysin = fopen("ELWWD\\LLV.DAT", FOPRB)) != NULL) {
+    if ((sysin = fopen("GWWWD\\LLV.DAT", FOPRB)) != NULL) {
         rtsize = fread(grates, sizeof(grates), 1, sysin);
         if (rtsize != 1) {
-            shocst("ELWWD leverf truncd", "levrf read=%zu", rtsize);
+            shocst("GWWWD leverf truncd", "levrf read=%zu", rtsize);
             cold = 1;
         }
         fclose(sysin);
@@ -449,7 +449,7 @@ VOID loadlevers(SHORT lcnt)
                     if (q >= 'n' && q <= 'z') {
                         q -= 'n';
                         if (grates[i].levercnt[q] == MAXDUPLEVER) {
-                            shocst("ELWWD Too many levers", "");
+                            shocst("GWWWD Too many levers", "");
                         } else {
                             p = grates[i].levercnt[q];
                             grates[i].levercnt[q]++;
@@ -475,7 +475,7 @@ VOID initxport(SHORT lcnt)
             for (j = 1; j <= MAPWIDTH; j++) {
                 if (index(xpchars, zmap->lvl[l].map[i][j]) != NOTFOUND) {
                     if (xpcount[l] == MAXTP) {
-                        shocst("ELWWD xport overrun", "");
+                        shocst("GWWWD xport overrun", "");
                         i = MAPHEIGHT + 1;
                         break;
                     } else {
@@ -539,7 +539,7 @@ SHORT loadmaps(VOID)
         rc |= decompress(j, 'm');
         rc |= decompress(j, 't');
         if (rc) {
-            shocst("ELWWD loadmap terminated", "");
+            shocst("GWWWD loadmap terminated", "");
             break;
         }
     }

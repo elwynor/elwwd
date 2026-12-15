@@ -5,7 +5,8 @@
  |__/|__/\___/_/ /_/\_,_/___/  \___/_/  /____/\_,_/_/ /_/\_\/_//_/\__/___/___/
                                                                          
                            version 0.62 (unfinished)
-                   Copyright (c) 2005-25 Elwynor Technologies
+                 By: GraphicWares & Wizard Software (GWW)
+                   Copyright (c) 2005-26 Elwynor Technologies
 
 
 WHAT IS WORLDS OF DARKNESS?
@@ -325,6 +326,20 @@ GATES AND GUILDS
  Switch           : Used to open a portcullis.
  Teleporter       : Teleports you to a different part of the dungeon.
 
+
+ UPGRADING FROM ELWWD
+
+ This module was previously named ELWWD. With the server shut down:
+
+ 1. Keep a copy of your ELWWD*.DAT files, the whole ELWWD folder (maps and the
+    files the game wrote there), and ELWWD.MSG if you have customised it.
+ 2. Unzip the new files into your server directory.
+ 3. Copy each of your ELWWDOBJ, ELWWDSPE, ELWWDCLA, ELWWDRAC, ELWWDMON and
+    ELWWDPLY .DAT files over the GWWWD file of the same ending, and the
+    contents of your ELWWD folder into the GWWWD folder, to keep your game
+    and players.
+ 4. Copy your settings and text changes into the new GWWWD.MSG.
+ 5. Remove the old ELWWD files (DLL, MDF, MSG, MCV, H, USR, DOC, DAT and VIR).
 
 INSTALLATION AND CONFIGURATION
 
