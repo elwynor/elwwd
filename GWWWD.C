@@ -1576,7 +1576,8 @@ SHORT wdmain(VOID)
 VOID wdcycle(VOID)
 {
     SHORT ci;
-    CHAR kkey, ctr, impline[81];
+    CHAR kkey, ctr, impline[81], hiscore[11];
+    SHORT plok;
     OBJINF   tobj;    // temp holders for database lists.
     MONSTINF tmon;
     SPELLINF tspe;
@@ -1696,7 +1697,8 @@ VOID wdcycle(VOID)
                         // endlessly repeats the same player. I am not sure why they're cycling on this. Just loop through
                         // the file with dfaAcqHI(&tplayer,1) and then dfaAcqPR() until it returns FALSE... ? No?
                         dfaSetBlk(dbplayer);
-                        if (!dfaAcqLE(&tplayer, "2000000000", 1)) {
+                        strcpy(hiscore, "2000000000");        // V10: DFA keys must be writable, not a string literal
+                        if (!dfaAcqLE(&tplayer, hiscore, 1)) {
                             prfmsg(NEWGAME);
                             outprf(usrnum);
                             usrptr->substt = 2;
@@ -2481,9 +2483,25 @@ VOID wdcycle(VOID)
                     prfmsg(PLYRLST);
                     outprf(usrnum);
                     zvda->scan = 0;
+                    zvda->plpos = -1L;                // start at the highest score
                 }
-                //dfaAcqEQ(&tplayer, zvda->score, 1);
-                dfaAcqHI(&tplayer, 1);
+                // Resume at the record after the last one shown; going back to the
+                // highest score on every pass made the listing repeat one player.
+                if (zvda->plpos < 0L) {
+                    plok = dfaAcqHI(&tplayer, 1);
+                } else {
+                    plok = dfaAcqAbs(&tplayer, zvda->plpos, 1);
+                }
+                if (!plok) {
+                    prfmsg(PLYREND);
+                    outprf(usrnum);
+                    usrptr->substt = 212;
+                    zvda->scan = 0;
+                    zvda->plast = 1;
+                    dfaRstBlk();
+                    btuinj(usrnum, CYCLE);
+                    break;
+                }
                 prfmsg(PLYRLST1, tplayer.name, tplayer.plyr.level, classbase[tplayer.plyr.class].name, tplayer.plyr.age, l2as(tplayer.plyr.exp));
                 outprf(usrnum);
                 strcpy(zvda->score, tplayer.score);
@@ -2499,6 +2517,7 @@ VOID wdcycle(VOID)
                         btuinj(usrnum, CYCLE);
                     } else {
                         strcpy(zvda->score, tplayer.score);
+                        zvda->plpos = dfaAbs();
                         btuinj(usrnum, CYCLE);
                     }
                 } else {
@@ -2506,6 +2525,11 @@ VOID wdcycle(VOID)
                     outprf(usrnum);
                     usrptr->substt = 212;
                     zvda->scan = 0;
+                    if (dfaAcqPR(&tplayer)) {         // where the next page starts
+                        zvda->plpos = dfaAbs();
+                    } else {
+                        zvda->plast = 1;
+                    }
                     btuinj(usrnum, CYCLE);
                 }
                 dfaRstBlk();

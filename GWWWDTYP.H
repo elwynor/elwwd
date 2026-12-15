@@ -390,6 +390,7 @@ typedef struct {
  SHORT dlme[300];
  CHAR plist[50][35], plast, chkdate[9], rip_path[60];
  CHAR score[11];
+ LONG plpos;           // player listing: position of the next record to show
  FILE *readfile;       // Viewing a on-line file..............
 } VDABLK;
 
